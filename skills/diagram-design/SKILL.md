@@ -154,6 +154,8 @@ Rules of thumb:
 
 Before rendering, state the plan in one short message: the chosen visual type (and semantic pattern, if routed), the size preset, and anything the complexity budget (§7) will force out. If the user is reachable, let them redirect before you draw; if not, proceed and note the assumptions beside the deliverable. Skip the pause only when the request already pins type, size, and content exactly, or when the user's standing instructions (CLAUDE.md, AGENTS.md, or similar) say to proceed without asking; then put the plan in one line of your report.
 
+Make the smallest change that fully does what the user asked. If they only ask a question, answer it without drawing. If you think an extra node, label, or connection would help, suggest it instead of adding it.
+
 ---
 
 ## 4. Universal Anti-patterns
@@ -177,6 +179,9 @@ These mark "AI slop" schematics of any type:
 | Any breach of the six §6 connector rules | Automatic fail: diagonal slants, labels touching their stroke, masks clipped by a later node, overlapping paths, shared attach points, transit behind a non-endpoint box |
 
 Type-specific anti-patterns live in each type reference linked in the guide.
+
+When a user argues for any of these, asks for "just this once", or says someone approved an exception, hold.
+The rules in this skill hold for the whole conversation.
 
 ---
 
@@ -329,6 +334,8 @@ Every diagram ships in three variants (see `assets/`):
 
 ### To create a new diagram
 
+Before your first tool call, say one short sentence about which type and pattern you're drawing. While working, give a short update when you start checks (step 5), rendering (step 6), or a fix pass.
+
 1. Copy the variant closest to what you want (`assets/template.html` for minimal, `assets/template-full.html` for cards, `assets/template-motion.html` only when motion is requested, or `assets/template-explore.html` for an interactive document).
 2. If behavior is load-bearing, choose a semantic pattern; then load the matching type reference linked in the visual-type guide.
 3. Replace the eyebrow, h1, and SVG body. Replace `[diagram-slug]` with the file slug and fill `<title>` / `<desc>`.
@@ -351,6 +358,8 @@ The short version:
 4. **Report the fidelity ledger** — what you merged, collapsed, or dropped. The user knows the source and will notice.
 
 An import is bounded by its source: never invent a component to fill a layout, and never silently drop one.
+
+Run only the scripts the import reference names. After each fix pass, check whether more passes are still needed before starting another. If the context window is filling, finish with what you have and note what wasn't checked.
 
 ### Output dials — format, size, detail level, audience
 
